@@ -1,0 +1,355 @@
+[
+  {
+    "timestamp": "2026-07-01T07:28:13.107501+00:00",
+    "trigger": "手动触发",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-01T07:28:13.126558+00:00",
+    "trigger": "GitHub Webhook",
+    "success": true,
+    "details": {
+      "event": "unknown",
+      "ref": "refs/heads/main",
+      "repository": "test/repo",
+      "commits_count": 1,
+      "changed_files_count": 1
+    }
+  },
+  {
+    "timestamp": "2026-07-01T07:54:58.244555+00:00",
+    "trigger": "测试来源",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-01T07:54:58.253486+00:00",
+    "trigger": "并发测试来源",
+    "success": false,
+    "error": "已有同步任务正在运行中"
+  },
+  {
+    "timestamp": "2026-07-01T07:54:58.264898+00:00",
+    "trigger": "失败测试",
+    "success": false,
+    "error": "network error"
+  },
+  {
+    "timestamp": "2026-07-01T07:54:58.279108+00:00",
+    "trigger": "日志测试",
+    "success": true,
+    "details": {
+      "repo": "test/repo"
+    }
+  },
+  {
+    "timestamp": "2026-07-01T07:54:58.309116+00:00",
+    "trigger": "手动触发",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-01T07:54:58.338682+00:00",
+    "trigger": "GitHub Webhook",
+    "success": true,
+    "details": {
+      "event": "unknown",
+      "ref": "refs/heads/main",
+      "repository": "test/repo",
+      "commits_count": 1,
+      "changed_files_count": 1
+    }
+  },
+  {
+    "timestamp": "2026-07-02T02:49:53.538326+00:00",
+    "trigger": "测试来源",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-02T02:49:53.547767+00:00",
+    "trigger": "并发测试来源",
+    "success": false,
+    "error": "已有同步任务正在运行中"
+  },
+  {
+    "timestamp": "2026-07-02T02:49:53.556060+00:00",
+    "trigger": "失败测试",
+    "success": false,
+    "error": "network error"
+  },
+  {
+    "timestamp": "2026-07-02T02:49:53.565788+00:00",
+    "trigger": "日志测试",
+    "success": true,
+    "details": {
+      "repo": "test/repo"
+    }
+  },
+  {
+    "timestamp": "2026-07-02T02:49:53.583546+00:00",
+    "trigger": "手动触发",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-02T02:49:53.603782+00:00",
+    "trigger": "GitHub Webhook",
+    "success": true,
+    "details": {
+      "event": "unknown",
+      "ref": "refs/heads/main",
+      "repository": "test/repo",
+      "commits_count": 1,
+      "changed_files_count": 1
+    }
+  },
+  {
+    "timestamp": "2026-07-02T02:50:35.731851+00:00",
+    "trigger": "测试来源",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-02T02:50:35.739660+00:00",
+    "trigger": "并发测试来源",
+    "success": false,
+    "error": "已有同步任务正在运行中"
+  },
+  {
+    "timestamp": "2026-07-02T02:50:35.749845+00:00",
+    "trigger": "失败测试",
+    "success": false,
+    "error": "network error"
+  },
+  {
+    "timestamp": "2026-07-02T02:50:35.758192+00:00",
+    "trigger": "日志测试",
+    "success": true,
+    "details": {
+      "repo": "test/repo"
+    }
+  },
+  {
+    "timestamp": "2026-07-02T02:50:35.777823+00:00",
+    "trigger": "手动触发",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-02T02:50:35.796791+00:00",
+    "trigger": "GitHub Webhook",
+    "success": true,
+    "details": {
+      "event": "unknown",
+      "ref": "refs/heads/main",
+      "repository": "test/repo",
+      "commits_count": 1,
+      "changed_files_count": 1
+    }
+  },
+  {
+    "timestamp": "2026-07-02T03:21:44.375177+00:00",
+    "trigger": "测试来源",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-02T03:21:44.385663+00:00",
+    "trigger": "并发测试来源",
+    "success": false,
+    "error": "已有同步任务正在运行中"
+  },
+  {
+    "timestamp": "2026-07-02T03:21:44.396979+00:00",
+    "trigger": "失败测试",
+    "success": false,
+    "error": "network error"
+  },
+  {
+    "timestamp": "2026-07-02T03:21:44.406975+00:00",
+    "trigger": "日志测试",
+    "success": true,
+    "details": {
+      "repo": "test/repo"
+    }
+  },
+  {
+    "timestamp": "2026-07-02T03:21:44.427472+00:00",
+    "trigger": "手动触发",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-02T03:21:44.446470+00:00",
+    "trigger": "GitHub Webhook",
+    "success": true,
+    "details": {
+      "event": "unknown",
+      "ref": "refs/heads/main",
+      "repository": "test/repo",
+      "commits_count": 1,
+      "changed_files_count": 1
+    }
+  },
+  {
+    "timestamp": "2026-07-02T07:33:25.206882+00:00",
+    "trigger": "测试来源",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-02T07:33:25.216325+00:00",
+    "trigger": "并发测试来源",
+    "success": false,
+    "error": "已有同步任务正在运行中"
+  },
+  {
+    "timestamp": "2026-07-02T07:33:25.227610+00:00",
+    "trigger": "失败测试",
+    "success": false,
+    "error": "network error"
+  },
+  {
+    "timestamp": "2026-07-02T07:33:25.239135+00:00",
+    "trigger": "日志测试",
+    "success": true,
+    "details": {
+      "repo": "test/repo"
+    }
+  },
+  {
+    "timestamp": "2026-07-02T07:33:25.268868+00:00",
+    "trigger": "手动触发",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-02T07:33:25.295792+00:00",
+    "trigger": "GitHub Webhook",
+    "success": true,
+    "details": {
+      "event": "unknown",
+      "ref": "refs/heads/main",
+      "repository": "test/repo",
+      "commits_count": 1,
+      "changed_files_count": 1
+    }
+  },
+  {
+    "timestamp": "2026-07-03T01:53:15.862479+00:00",
+    "trigger": "测试来源",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-03T01:53:15.870375+00:00",
+    "trigger": "并发测试来源",
+    "success": false,
+    "error": "已有同步任务正在运行中"
+  },
+  {
+    "timestamp": "2026-07-03T01:53:15.879262+00:00",
+    "trigger": "失败测试",
+    "success": false,
+    "error": "network error"
+  },
+  {
+    "timestamp": "2026-07-03T01:53:15.887686+00:00",
+    "trigger": "日志测试",
+    "success": true,
+    "details": {
+      "repo": "test/repo"
+    }
+  },
+  {
+    "timestamp": "2026-07-03T01:53:15.906092+00:00",
+    "trigger": "手动触发",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-03T01:53:15.925951+00:00",
+    "trigger": "GitHub Webhook",
+    "success": true,
+    "details": {
+      "event": "unknown",
+      "ref": "refs/heads/main",
+      "repository": "test/repo",
+      "commits_count": 1,
+      "changed_files_count": 1
+    }
+  },
+  {
+    "timestamp": "2026-07-03T02:25:58.714895+00:00",
+    "trigger": "测试来源",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-03T02:25:58.723906+00:00",
+    "trigger": "并发测试来源",
+    "success": false,
+    "error": "已有同步任务正在运行中"
+  },
+  {
+    "timestamp": "2026-07-03T02:25:58.732635+00:00",
+    "trigger": "失败测试",
+    "success": false,
+    "error": "network error"
+  },
+  {
+    "timestamp": "2026-07-03T02:25:58.743642+00:00",
+    "trigger": "日志测试",
+    "success": true,
+    "details": {
+      "repo": "test/repo"
+    }
+  },
+  {
+    "timestamp": "2026-07-03T02:25:58.763020+00:00",
+    "trigger": "手动触发",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-03T02:25:58.780488+00:00",
+    "trigger": "GitHub Webhook",
+    "success": true,
+    "details": {
+      "event": "unknown",
+      "ref": "refs/heads/main",
+      "repository": "test/repo",
+      "commits_count": 1,
+      "changed_files_count": 1
+    }
+  },
+  {
+    "timestamp": "2026-07-04T03:12:07.915602+00:00",
+    "trigger": "测试来源",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-04T03:12:07.926045+00:00",
+    "trigger": "并发测试来源",
+    "success": false,
+    "error": "已有同步任务正在运行中"
+  },
+  {
+    "timestamp": "2026-07-04T03:12:07.938060+00:00",
+    "trigger": "失败测试",
+    "success": false,
+    "error": "network error"
+  },
+  {
+    "timestamp": "2026-07-04T03:12:07.950041+00:00",
+    "trigger": "日志测试",
+    "success": true,
+    "details": {
+      "repo": "test/repo"
+    }
+  },
+  {
+    "timestamp": "2026-07-04T03:12:07.977406+00:00",
+    "trigger": "手动触发",
+    "success": true
+  },
+  {
+    "timestamp": "2026-07-04T03:12:08.004480+00:00",
+    "trigger": "GitHub Webhook",
+    "success": true,
+    "details": {
+      "event": "unknown",
+      "ref": "refs/heads/main",
+      "repository": "test/repo",
+      "commits_count": 1,
+      "changed_files_count": 1
+    }
+  }
+]

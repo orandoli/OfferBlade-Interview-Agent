@@ -1,0 +1,63 @@
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# ========== Testing ==========
+.pytest_cache/
+.cache/
+.dmypy.json
+dmypy.json
+htmlcov/
+.coverage
+
+# ========== Virtual Environment ==========
+venv/
+.venv/
+env/
+ENV/
+
+# ========== Secrets & API Keys ==========
+.env
+
+# ========== IDE / Editor ==========
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-*
+
+# ========== OS Files ==========
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========== Qdrant 本地向量数据库（体积极大） ==========
+data/qdrant_storage/
+data/qdrant_storage_local/
+
+# ========== Embedding 缓存（体积极大） ==========
+data/embedding_cache/
+
+# ========== BM25 缓存 ==========
+data/bm25_cache/
+
+# ========== 运行时数据与日志 ==========
+data/ingest_log.json
+data/sessions.json
+data/user_progress.json
+data/logs/
+
+# ========== 构建脚本生成的临时文件 ==========
+build_full_docx.py
+面试项目精讲与简历备战全集.docx
+
+# ========== AI Agent 工具缓存 ==========
+.agents/
+.claude/
+.codex/
+.gemini/
+.impeccable/

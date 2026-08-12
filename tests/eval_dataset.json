@@ -1,0 +1,242 @@
+[
+  {
+    "question": "Redis 为什么这么快？",
+    "expected_category": "3. 数据存储",
+    "ground_truth_keywords": [
+      "内存",
+      "单线程",
+      "多路复用",
+      "epoll",
+      "数据结构"
+    ],
+    "ground_truth_answer": "Redis 速度快的原因主要有：1. 所有操作都在内存中进行，避开了磁盘 I/O 开销。2. 采用了专门优化的内部数据结构（如 SDS、跳表、压缩列表等）。3. 核心执行逻辑使用单线程模型，避免了多线程环境下的锁竞争以及线程上下文切换带来的开销。4. 采用了非阻塞式 I/O 多路复用机制（如 epoll），允许单线程高效并发处理大量套接字连接。"
+  },
+  {
+    "question": "MySQL 中 B+ 树和 B 树在索引设计上的主要区别是什么？",
+    "expected_category": "3. 数据存储",
+    "ground_truth_keywords": [
+      "叶子节点",
+      "双向链表",
+      "非叶子节点",
+      "范围查找",
+      "不存储实际数据"
+    ],
+    "ground_truth_answer": "B+ 树与 B 树的主要索引区别包括：1. B+ 树的非叶子节点仅存储索引键（Key），而不存储实际行数据（Data），这使得单页能存放更多索引，树的高度更低，从而减少磁盘 I/O。2. B+ 树的所有实际数据和记录都保存在叶子节点中，任何查询都必须查到叶子节点，查询效率非常稳定。3. B+ 树叶子节点之间使用双向链表相连，极大地利于范围查找和排序；而 B 树做范围查找需要中序遍历，回溯频繁且产生更多磁盘 I/O。"
+  },
+  {
+    "question": "什么是 MySQL 中的回表，如何避免回表？",
+    "expected_category": "3. 数据存储",
+    "ground_truth_keywords": [
+      "非聚簇索引",
+      "二级索引",
+      "主键",
+      "聚簇索引",
+      "覆盖索引"
+    ],
+    "ground_truth_answer": "回表是指当通过非聚簇索引（二级索引/辅助索引）查询数据，且查询的字段中包含了非索引列时，引擎需要先从非聚簇索引的叶子节点中取出对应的主键值，再通过主键值去聚簇索引（主键索引）中重新查找一次完整的数据行。避免回表的方法通常是使用“覆盖索引”，即将所有需要查询的字段包含在联合索引中，从而可以直接在非聚簇索引中获取全部所需数据，免去返回主键索引查询的步骤。"
+  },
+  {
+    "question": "TCP 建立连接为什么需要三次握手？两次为什么不行？",
+    "expected_category": "1. 计算机基础",
+    "ground_truth_keywords": [
+      "两次",
+      "失效",
+      "延迟到达",
+      "资源浪费",
+      "单向"
+    ],
+    "ground_truth_answer": "TCP 建立连接需要三次握手的主要原因是为了防止已失效的连接请求报文段突然又传送到了服务端，从而产生错误并白白浪费服务端资源。如果只有两次握手，服务端在发送确认报文后就会建立连接并为客户端分配资源。当由于网络拥堵在很久以后才到达服务端的过期连接请求被服务端接收并误以为是新连接时，服务端直接开启连接，而客户端此时不会发送数据，导致连接处于半开启状态，服务端的系统资源被白白浪费。三次握手可以确保双方都确认了对方具有接收和发送的能力。"
+  },
+  {
+    "question": "为什么 TCP 挥手客户端在 TIME_WAIT 状态必须等待 2MSL？",
+    "expected_category": "1. 计算机基础",
+    "ground_truth_keywords": [
+      "2MSL",
+      "ACK",
+      "重传",
+      "FIN",
+      "消失",
+      "可靠"
+    ],
+    "ground_truth_answer": "客户端在 TIME_WAIT 状态必须等待 2MSL 的主要原因有：1. 确保最后一个确认 ACK 报文能够安全可靠地送达服务端。如果 ACK 丢失，服务端会因超时重传 FIN+ACK 报文，客户端在 2MSL 周期内仍能接收并重传 ACK。如果立即 CLOSED，服务端收不到最后的 ACK 将无法正常关闭。2. 防止已失效的连接请求报文段出现在新建立的连接中。等待 2MSL 可以使得本次连接中产生的所有网络报文在网络中全部生存消失，避免对后续新建的 TCP 连接产生干扰。"
+  },
+  {
+    "question": "请详细解释Redis内存碎片产生的原因、如何判断内存碎片情况以及有哪些优化方案？",
+    "expected_category": "3. 数据存储",
+    "ground_truth_keywords": [
+      "Redis内存碎片",
+      "内存碎片率",
+      "jemalloc",
+      "activedefrag",
+      "内存优化"
+    ],
+    "ground_truth_answer": "Redis内存碎片是指那些无法被有效利用的空闲内存，主要由内存分配策略和数据修改操作导致。首先，Redis使用内存分配器（默认jemalloc）按固定大小（如8、16、32字节等）分配内存，当申请内存在这些固定值之间时，会分配更大的空间，造成内部碎片。其次，频繁修改或删除数据时，Redis不会立即将内存归还操作系统，导致外部碎片。判断内存碎片情况可通过`info memory`命令，重点关注`mem_fragmentation_ratio`（内存碎片率），计算公式为`used_memory_rss`（物理内存）除以`used_memory`（实际使用内存），该值大于1.5时通常表示碎片严重。优化方案包括：1. 启用`activedefrag`配置实现自动碎片整理；2. 使用`MEMORY PURGE`命令手动释放碎片内存；3. 选择或优化内存分配器（如调整jemalloc参数）；4. 避免频繁修改大数据结构，使用压缩列表等紧凑编码。"
+  },
+  {
+    "question": "请详细描述Spring @Async注解的底层工作原理，从@EnableAsync开始，解释它是如何实现异步执行的？",
+    "expected_category": "4. 架构与项目",
+    "ground_truth_keywords": [
+      "动态代理",
+      "BeanPostProcessor",
+      "AsyncConfigurationSelector",
+      "线程池",
+      "@EnableAsync"
+    ],
+    "ground_truth_answer": "Spring @Async的底层原理是基于AOP动态代理实现的，核心流程分为以下步骤：1. **开启异步**：在启动类上添加@EnableAsync注解，该注解通过@Import引入AsyncConfigurationSelector。2. **配置选择**：AsyncConfigurationSelector根据默认的AdviceMode（PROXY模式），加载ProxyAsyncConfiguration配置类。3. **注册后处理器**：在ProxyAsyncConfiguration中，通过@Bean定义并注册了AsyncAnnotationBeanPostProcessor，它是一个BeanPostProcessor（后置处理器）。4. **创建代理**：在Bean初始化后，AsyncAnnotationBeanPostProcessor会检查Bean中是否有@Async注解的方法或类，如果有，就为该Bean创建一个动态代理（默认使用JDK动态代理）。5. **拦截与执行**：当调用被@Async注解的方法时，调用会被代理对象的拦截器（AsyncExecutionInterceptor）拦截。拦截器并不会同步执行该方法，而是将该方法的执行封装为一个异步任务（如Runnable），并将其提交给配置的线程池（TaskExecutor）进行异步执行。这样，调用者线程无需等待，从而实现非阻塞的异步处理。整个过程体现了Spring强大的可扩展性（基于BeanPostProcessor）和AOP能力。"
+  },
+  {
+    "question": "请详细对比HTTP与WebSocket协议在通信模型、连接机制和典型应用场景上的核心区别。",
+    "expected_category": "1. 计算机基础",
+    "ground_truth_keywords": [
+      "全双工",
+      "请求-响应",
+      "协议升级",
+      "持久连接",
+      "实时通信"
+    ],
+    "ground_truth_answer": "HTTP与WebSocket的核心区别在于通信模型。HTTP采用无状态的、半双工的请求-响应模型，客户端发起请求，服务器返回响应后连接通常关闭（或通过Keep-Alive复用）。WebSocket则在HTTP基础上进行协议升级，建立了一条基于TCP的全双工、持久化连接，允许客户端与服务器在任意时间双向主动发送数据。在连接机制上，WebSocket通过一次HTTP握手（包含`Upgrade`头）完成升级，之后通信使用WebSocket帧格式。典型应用场景上，HTTP适用于传统的网页浏览、API调用等非实时场景；WebSocket则专为需要服务器主动推送的实时应用设计，如在线聊天、实时游戏、协同编辑、股票行情更新等。HTTP/2的多路复用仍受制于TCP的队头阻塞，而WebSocket的持久连接避免了频繁建立连接的开销，更适合高频、低延迟的双向通信。"
+  },
+  {
+    "question": "请解释为什么有了HTTP协议，还需要RPC？并详细对比HTTP与RPC在设计目标、通信效率、使用场景和典型实现（如gRPC）上的本质区别。",
+    "expected_category": "1. 计算机基础",
+    "ground_truth_keywords": [
+      "远程过程调用",
+      "HTTP协议",
+      "应用层协议",
+      "序列化",
+      "gRPC",
+      "服务治理",
+      "通信效率",
+      "面向资源",
+      "面向方法"
+    ],
+    "ground_truth_answer": "HTTP与RPC的核心区别在于设计层次和目标不同。HTTP是一种应用层协议，主要用于Web资源传输，遵循RESTful风格，面向资源，设计为通用、无状态，通过文本（如JSON）进行序列化，通信开销相对较大，适用于对外网关、浏览器与服务器通信等场景。RPC（远程过程调用）是一种调用模型或框架，其核心目标是让远程服务调用像本地方法调用一样简单，屏蔽网络通信细节（如序列化、连接管理、服务发现）。RPC通常面向方法，采用高效二进制序列化（如Protobuf），支持连接复用和高级服务治理（如负载均衡、熔断），在内部微服务间通信中性能更优。gRPC是典型的RPC实现，它基于HTTP/2协议传输，利用HTTP/2的多路复用和头部压缩特性提升效率，同时提供强类型接口定义和高效序列化，体现了RPC模型与HTTP协议的结合。选择HTTP还是RPC取决于场景：对外API或需要兼容性时多用HTTP；内部高性能、强治理的微服务间通信则首选RPC框架。"
+  },
+  {
+    "question": "请详细解释TCP/IP四层模型中每一层的作用，并说明为什么网络需要分层？",
+    "expected_category": "1. 计算机基础",
+    "ground_truth_keywords": [
+      "应用层",
+      "传输层",
+      "网络层",
+      "网络接口层",
+      "分层解耦"
+    ],
+    "ground_truth_answer": "TCP/IP四层模型包括应用层、传输层、网络层和网络接口层。应用层负责处理特定的应用程序细节，如HTTP、FTP协议，为用户提供应用接口。传输层提供端到端的通信，主要协议有TCP和UDP，负责数据分段、流量控制和可靠性保证。网络层负责数据包的路由和转发，通过IP协议实现主机之间的逻辑通信。网络接口层（也称链路层）负责物理寻址和实际的数据传输，将数据帧发送到物理网络上。网络分层的主要原因有三点：1. 各层相互独立，每层只需关注自身功能，通过接口调用下层服务，降低了复杂性。2. 提高了灵活性和可替换性，每层可用最适合的技术实现，修改某层不影响其他层，符合高内聚低耦合原则。3. 将大问题分解为小问题，每层有清晰的边界，使网络系统更易于设计、实现和标准化。"
+  },
+  {
+    "question": "请详细描述Java中AQS（AbstractQueuedSynchronizer）的核心原理，包括其内部队列结构、独占锁与共享锁的获取与释放机制，以及它如何通过CAS和状态变量实现线程的阻塞与唤醒。",
+    "expected_category": "2. 编程语言",
+    "ground_truth_keywords": [
+      "AQS",
+      "CLH队列变体",
+      "CAS",
+      "state状态",
+      "独占锁",
+      "共享锁",
+      "Node节点",
+      "线程阻塞唤醒"
+    ],
+    "ground_truth_answer": "AQS是Java并发包中构建锁和同步器的核心框架。其核心原理基于一个FIFO的双向队列（CLH队列变体）和一个volatile int类型的state状态变量。队列中的Node节点代表等待获取同步资源的线程。对于独占锁（如ReentrantLock），线程通过CAS操作尝试修改state来获取锁，失败则加入队列尾部并自旋或阻塞（park/unpark），释放锁时修改state并唤醒后继节点。对于共享锁（如Semaphore），获取和释放过程类似，但state代表共享资源的数量，且可以支持多个线程同时获取。AQS通过内部的`tryAcquire`、`tryRelease`等模板方法，将同步状态的管理（基于CAS和state）与队列的维护（入队、出队、阻塞、唤醒）封装起来，具体同步器只需实现资源获取/释放的语义，从而高效、灵活地构建各种同步工具。"
+  },
+  {
+    "question": "请详细解释Java中对象相等和引用相等的区别，并分别说明使用 == 和 equals() 方法进行比较时的行为和适用场景。",
+    "expected_category": "2. 编程语言",
+    "ground_truth_keywords": [
+      "对象相等",
+      "引用相等",
+      "==",
+      "equals()",
+      "内存地址",
+      "内容相等"
+    ],
+    "ground_truth_answer": "在Java中，对象相等与引用相等是两个核心概念。对象相等指的是两个对象在内存中存放的内容（即对象的状态，通常由成员变量的值决定）是否相同。引用相等指的是两个引用变量是否指向堆内存中的同一个对象实例，即它们是否存储了相同的内存地址。使用 `==` 运算符进行比较时，对于基本数据类型，它比较的是值；对于引用类型（对象），它比较的是引用本身，即内存地址是否相同。因此，`==` 用于判断两个引用是否指向同一个对象（引用相等）。而 `equals()` 方法是Object类中定义的方法，默认行为（未重写时）与 `==` 相同，也是比较内存地址。但是，许多类（如String、包装类）重写了 `equals()` 方法，使其比较对象的内容（值）是否相等。因此，`equals()` 通常用于判断两个对象在逻辑上是否相等（对象相等）。在实际开发中，对于自定义类，若需基于内容判断相等，必须同时重写 `equals()` 和 `hashCode()` 方法，以确保在集合等场景中的行为正确。"
+  },
+  {
+    "question": "请描述一下在JVM中，一个Java类从被加载到方法区，到最终在堆上创建对象实例并调用其方法的完整流程，并解释该过程涉及了哪些JVM运行时数据区？",
+    "expected_category": "2. 编程语言",
+    "ground_truth_keywords": [
+      "类加载",
+      "方法区",
+      "堆",
+      "栈",
+      "程序计数器"
+    ],
+    "ground_truth_answer": "在JVM中，一个Java类的执行流程主要包含以下步骤：首先，Java源文件（.java）被编译器编译成字节码文件（.class）。当需要使用该类时，类加载器（ClassLoader）会加载这个字节码文件，并将类的元信息（如类名、方法、常量、静态变量等）存入运行时数据区的方法区。接下来，当程序执行到创建该类对象实例的代码时（如 new Student()），JVM会在堆内存中为新对象分配内存空间，并初始化该对象，同时对象实例会持有一个指向方法区中对应类信息的引用。最后，当调用对象的方法时，JVM会为该方法在虚拟机栈中创建一个栈帧，用于存储局部变量表、操作数栈、方法出口等信息，方法就在这个栈帧中执行。程序计数器则负责记录当前线程正在执行的字节码指令地址，实现方法调用时的跳转。整个过程涉及了方法区（存放类元数据）、堆（存放对象实例）、虚拟机栈（存放方法执行的栈帧）和程序计数器（记录指令执行位置）等多个JVM运行时数据区。"
+  },
+  {
+    "question": "请详细阐述 Cache Aside Pattern（旁路缓存模式）的核心读写流程，并结合高并发场景，深入分析为什么写操作通常采用‘先更新数据库，后删除缓存’的策略？如果采用相反的顺序会导致什么问题？为什么最终选择‘删除缓存’而不是‘更新缓存’？",
+    "expected_category": "3. 数据存储",
+    "ground_truth_keywords": [
+      "Cache Aside Pattern",
+      "旁路缓存模式",
+      "先更新DB后删除Cache",
+      "数据一致性",
+      "懒加载"
+    ],
+    "ground_truth_answer": "Cache Aside Pattern 是互联网应用最经典的缓存策略。读操作流程：先查缓存，命中则返回；未命中则查库，并将结果写入缓存后返回。写操作流程：先更新数据库，然后删除缓存。\n\n在高并发场景下，必须采用‘先更新DB，后删除缓存’的顺序。如果反序操作，即‘先删缓存，后更新DB’，在并发读写时会导致数据不一致：读请求可能在缓存被删后、DB更新前，读取到旧值并写入缓存，而随后写请求将新值更新至DB，导致DB为新值而缓存为旧值。\n\n即使采用正确顺序，在极端并发下（如读请求在DB读取后、缓存写入前，写请求已完成DB更新和缓存删除），仍存在小概率的数据不一致风险，但该窗口时间短，发生概率低。\n\n选择‘删除缓存’而非‘更新缓存’主要基于三点：1. 性能：写操作可能只修改部分字段，重新构建完整缓存对象开销大，删除是轻量操作。2. 懒加载：删除后，仅在下次读取时按需加载，避免无效缓存更新。3. 并发安全：在并发更新时，直接更新缓存更容易因操作顺序错乱而写入脏数据。"
+  },
+  {
+    "question": "请详细解释MySQL索引失效的常见场景及其背后的原理，并针对每个场景给出具体的优化建议。",
+    "expected_category": "3. 数据存储",
+    "ground_truth_keywords": [
+      "最左前缀原则",
+      "回表查询",
+      "覆盖索引",
+      "隐式类型转换",
+      "索引下推"
+    ],
+    "ground_truth_answer": "MySQL索引失效的常见场景及其原理如下：1. 违背最左前缀原则：使用联合索引时，查询条件必须从索引最左列开始且不能跳过中间列，否则后续列无法使用索引进行快速定位，因为范围查询会破坏后续列的有序性；优化建议是设计索引时严格遵循查询模式，并利用索引下推（ICP）在MySQL 5.6+版本减少回表。2. 索引列参与计算或函数转换：对索引列使用函数或表达式会导致索引失效，因为MySQL无法直接使用索引的B+Tree结构进行查找；优化建议是改为在值端进行计算。3. 隐式类型转换：当查询条件中的数据类型与索引列定义不匹配时，MySQL会进行隐式类型转换，导致索引失效；优化建议是确保数据类型一致。4. LIKE模糊查询：以通配符开头的LIKE查询（如'%abc'）会导致索引失效，因为无法利用索引的有序性；优化建议是使用前缀匹配（如'abc%'）或全文索引。5. OR连接条件：当OR连接的条件中有一个没有索引时，整个查询可能无法使用索引；优化建议是确保OR两边的列都有索引，或改用UNION。6. IN/NOT IN使用不当：大量IN值可能导致优化器选择全表扫描；优化建议是控制IN列表大小或使用临时表。优化时应结合EXPLAIN分析执行计划，并合理设计索引和SQL写法。"
+  },
+  {
+    "question": "请详细解释Redis内存碎片的产生原因、判断方法（包括关键指标和计算公式）以及优化方案。",
+    "expected_category": "3. 数据存储",
+    "ground_truth_keywords": [
+      "jemalloc",
+      "mem_fragmentation_ratio",
+      "used_memory_rss",
+      "used_memory",
+      "activedefrag"
+    ],
+    "ground_truth_answer": "Redis内存碎片主要由两个原因产生：1）内存分配机制。Redis默认使用jemalloc分配器，它会按固定大小（如8、16、32字节）分配内存，当申请内存不是固定大小的整数倍时，会产生内部碎片。同时，Redis的zmalloc函数会额外分配PREFIX_SIZE大小的空间。2）频繁的数据修改。键值对的删除和修改可能导致内存空间不连续，释放的内存无法被操作系统及时重用，形成外部碎片。判断内存碎片率的关键是`info memory`命令中的`mem_fragmentation_ratio`指标，计算公式为`used_memory_rss`（操作系统分配给Redis的物理内存）除以`used_memory`（Redis存储数据实际申请的内存）。该值大于1.5时通常表明碎片问题严重。优化方案包括：1）启用自动内存碎片清理，配置`activedefrag yes`。2）重启Redis，但这会导致服务中断。3）使用内存分配器如jemalloc的优化特性。4）避免频繁更新大键或使用哈希等紧凑数据结构。"
+  },
+  {
+    "question": "请详细解释 Spring 中 @Async 注解的实现原理，从 @EnableAsync 的作用开始，到最终异步任务的执行过程，并说明默认线程池和自定义线程池的配置方式。",
+    "expected_category": "4. 架构与项目",
+    "ground_truth_keywords": [
+      "动态代理",
+      "BeanPostProcessor",
+      "AsyncAnnotationBeanPostProcessor",
+      "线程池",
+      "AsyncConfigurer"
+    ],
+    "ground_truth_answer": "Spring 的 @Async 注解通过动态代理实现异步执行。首先，@EnableAsync 注解通过 @Import 引入 AsyncConfigurationSelector，它默认加载 ProxyAsyncConfiguration 类，该类创建了一个 AsyncAnnotationBeanPostProcessor 后置处理器。这个后置处理器会扫描 Bean 中带有 @Async 注解的方法，并使用 AOP 代理（如 JDK 动态代理或 CGLIB）包装这些 Bean。当调用被代理的方法时，代理拦截器会将方法调用封装成一个任务（通常是 Callable 或 Runnable），并提交到配置的线程池（TaskExecutor）中执行。默认情况下，Spring 使用 SimpleAsyncTaskExecutor 作为线程池，但为每个任务创建新线程，不推荐生产使用。推荐通过实现 AsyncConfigurer 接口自定义线程池，覆盖 getAsyncExecutor() 方法返回一个配置合理的线程池（如 ThreadPoolTaskExecutor）。这样既能控制并发资源，又能避免默认线程池的性能问题。"
+  },
+  {
+    "question": "请详细解释JWT的三个组成部分（Header, Payload, Signature）各自的作用，并说明在签名生成过程中，如何保证JWT的完整性和不可篡改性？",
+    "expected_category": "4. 架构与项目",
+    "ground_truth_keywords": [
+      "Header",
+      "Payload",
+      "Signature",
+      "Base64Url",
+      "签名算法",
+      "密钥(Secret)",
+      "完整性",
+      "不可篡改"
+    ],
+    "ground_truth_answer": "JWT由三部分组成，以点号分隔：1. Header（头部）：描述JWT元数据，包含typ（令牌类型，如JWT）和alg（签名算法，如HS256）两个字段，经Base64Url编码后作为第一部分。2. Payload（载荷）：存放实际传递的数据，包含声明（Claims），如sub（主题）、jti（JWT ID）等标准或自定义声明，经Base64Url编码后作为第二部分。3. Signature（签名）：用于验证JWT的完整性和来源。签名生成过程是：将Base64Url编码后的Header和Payload用点号连接，然后使用Header中指定的算法（如HMAC SHA256）和一个服务器持有的密钥（Secret）对连接后的字符串进行签名，生成的签名经Base64Url编码后作为第三部分。这保证了JWT的完整性：任何对Header或Payload的篡改都会导致签名验证失败，因为签名是基于原始内容和密钥计算的。同时，由于密钥只有服务器知道，攻击者无法伪造有效签名，从而确保了不可篡改性。整个过程使JWT成为无状态的认证机制。"
+  },
+  {
+    "question": "请详细描述Spring Boot自动装配的核心原理，并解释其如何实现按需加载。",
+    "expected_category": "4. 架构与项目",
+    "ground_truth_keywords": [
+      "@EnableAutoConfiguration",
+      "SpringFactories",
+      "条件注解",
+      "SpringApplication.run",
+      "自动配置类"
+    ],
+    "ground_truth_answer": "Spring Boot自动装配的核心原理基于@EnableAutoConfiguration注解，它通过SpringFactories机制加载META-INF/spring.factories文件中定义的自动配置类。这些配置类通常使用条件注解（如@ConditionalOnClass、@ConditionalOnMissingBean）来判断是否生效，从而实现按需加载。具体流程是：1. @SpringBootApplication包含@EnableAutoConfiguration，触发自动装配；2. SpringFactoriesLoader加载所有starter的spring.factories文件，获取自动配置类列表；3. 过滤出符合条件的配置类（如类路径中存在特定类、容器中不存在特定Bean等）；4. 实例化并注册这些配置类中定义的Bean。这样，开发者只需引入starter依赖，无需手动配置，即可自动装配所需的组件。"
+  }
+]

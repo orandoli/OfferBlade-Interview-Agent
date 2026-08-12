@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfferBlade - 剑指 Offer 智能面试助手</title>
+  <link rel="stylesheet" href="/static/style.css?v=2000000000" />
+  <link id="hljsStyle" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Static design detector helper declarations */
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- KaTeX for LaTeX formula rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-solid fa-khanda logo-icon"></i>
+          <span>OfferBlade</span>
+        </div>
+        <button id="newSessionBtn" class="new-session-btn" title="新建会话">
+          <i class="fa-solid fa-plus"></i> 新建会话
+        </button>
+      </div>
+      
+      <!-- Navigation Menu -->
+      <div class="sidebar-menu">
+        <button id="menuAlgorithmBtn" class="menu-item active">
+          <i class="fa-solid fa-code"></i>
+          <span>算法刷题</span>
+        </button>
+        <button id="menuInterviewQaBtn" class="menu-item">
+          <i class="fa-solid fa-brain"></i>
+          <span>八股文问答</span>
+        </button>
+        <button id="menuInterviewBtn" class="menu-item">
+          <i class="fa-solid fa-user-tie"></i>
+          <span>模拟面试</span>
+        </button>
+        <button id="openProgressBtn" class="menu-item">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>学习进度大屏</span>
+        </button>
+        <button id="toggleSettingsBtn" class="menu-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>系统设置</span>
+        </button>
+      </div>
+
+      <div class="sessions-section">
+        <h3>历史会话</h3>
+        <div id="sessionList" class="session-list">
+          <!-- Sessions populated via JS -->
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="sidebar-user-profile">
+          <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="user-details">
+            <span class="user-name">OfferBlade</span>
+            <span class="user-plan">v1.0</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Mobile Sidebar Overlay Backdrop -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-label="关闭侧边栏"></div>
+    
+    <!-- Main Content Area -->
+    <main class="main-panel">
+      <!-- Main Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <button id="sidebarToggleBtn" class="sidebar-toggle-btn" title="显示/隐藏侧边栏" aria-label="显示或隐藏侧边栏">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="header-info">
+            <h2 id="activeSessionTitle">默认会话</h2>
+            <div class="header-tags">
+              <span id="activeCategoryBadge" class="badge">全部分类</span>
+              <span id="activeRoundsBadge" class="badge">0 轮对话</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="bg-switcher-wrapper">
+            <button id="themeToggleBtn" class="action-btn" title="切换主题">
+              <i class="fa-solid fa-palette"></i>
+            </button>
+            <div id="themeSwitcherDropdown" class="bg-switcher-dropdown">
+              <div class="bg-switcher-title">主题色调</div>
+              <button class="theme-option active" data-theme="dark">
+                <span class="bg-option-preview dark-theme-preview"></span>
+                <span>深空暗色</span>
+              </button>
+              <button class="theme-option" data-theme="light">
+                <span class="bg-option-preview light-theme-preview"></span>
+                <span>明亮浅色</span>
+              </button>
+              <div class="bg-switcher-title" style="margin-top: 6px;">背景特效</div>
+              <button class="bg-option active" data-bg="codeRain">
+                <span class="bg-option-preview rain-preview"></span>
+                <span>代码雨</span>
+              </button>
+              <button class="bg-option" data-bg="starfield">
+                <span class="bg-option-preview star-preview"></span>
+                <span>星空粒子</span>
+              </button>
+              <button class="bg-option" data-bg="particleNetwork">
+                <span class="bg-option-preview net-preview"></span>
+                <span>粒子网络</span>
+              </button>
+              <button class="bg-option" data-bg="gradientWave">
+                <span class="bg-option-preview wave-preview"></span>
+                <span>流光渐变</span>
+              </button>
+              <button class="bg-option" data-bg="none">
+                <span class="bg-option-preview none-preview"></span>
+                <span>无背景</span>
+              </button>
+            </div>
+          </div>
+          <button id="exportSessionBtn" class="action-btn" title="导出为 Markdown">
+            <i class="fa-solid fa-download"></i> <span>导出</span>
+          </button>
+          <button id="clearHistoryBtn" class="action-btn text-danger" title="清空当前会话">
+            <i class="fa-solid fa-trash-can"></i> <span>清空</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Split Layout -->
+      <div class="workspace-wrapper" id="workspaceWrapper">
+        <div class="chat-container">
+          <!-- Chat Screen -->
+          <section class="chat-area" id="chatArea">
+            <!-- Algorithm Mode Welcome -->
+            <div class="welcome-container" id="welcomeAlgorithm">
+              <div class="welcome-icon algorithm-icon">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <h1>算法刷题助手</h1>
+              <p>专注于 LeetCode 算法题、数据结构实现、时间空间复杂度分析，助你轻松应对手撕代码。</p>
+              <div class="mode-features">
+                <span class="feature-tag"><i class="fa-solid fa-check"></i> 自动匹配算法题库</span>
+                <span class="feature-tag"><i class="fa-solid fa-check"></i> 多语言代码实现</span>
+                <span class="feature-tag"><i class="fa-solid fa-check"></i> 复杂度分析</span>
+              </div>
+              <div class="quick-starts">
+                <button class="quick-start-card" data-q="请讲解二叉树的前序、中序、后序遍历的递归和迭代实现">
+                  <span>二叉树遍历</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="quick-start-card" data-q="动态规划的核心思想是什么？以背包问题为例讲解">
+                  <span>动态规划入门</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="quick-start-card" data-q="请详细讲解快速排序的原理、实现和时间复杂度分析">
+                  <span>快速排序详解</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="quick-start-card" data-q="请讲解 LRU 缓存的设计与实现">
+                  <span>LRU 缓存实现</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interview Mode Welcome -->
+            <div class="welcome-container" id="welcomeInterview" style="display: none;">
+              <div class="welcome-icon interview-icon">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <h1>面试知识问答</h1>
+              <p>基于 Advanced RAG 技术，涵盖计算机基础、编程语言、数据存储、架构设计等深度面试题。</p>
+              <div class="mode-features">
+                <span class="feature-tag"><i class="fa-solid fa-check"></i> 排除算法题目</span>
+                <span class="feature-tag"><i class="fa-solid fa-check"></i> 深度原理讲解</span>
+                <span class="feature-tag"><i class="fa-solid fa-check"></i> 实际应用示例</span>
+              </div>
+              <div class="quick-starts">
+                <button class="quick-start-card" data-q="Redis 为什么这么快？">
+                  <span>Redis 性能揭秘</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="quick-start-card" data-q="MySQL 索引原理与 B+ 树优化有哪些？">
+                  <span>MySQL 索引深度解析</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="quick-start-card" data-q="TCP 三次握手和四次挥手的详细流程是什么？">
+                  <span>TCP 握手挥手协议</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="quick-start-card" data-q="请讲解分布式系统中的 CAP 定理">
+                  <span>分布式 CAP 定理</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+            <div class="messages-container" id="messagesContainer">
+              <!-- Messages populated via JS -->
+            </div>
+          </section>
+
+          <!-- Input Area -->
+          <footer class="input-area">
+            <div class="input-toolbar">
+              <div class="toolbar-category">
+                <span class="toolbar-label"><i class="fa-solid fa-filter"></i> 分类</span>
+                <select id="toolbarCategoryFilter">
+                  <option value="">全部</option>
+                </select>
+              </div>
+              <div class="toolbar-code-toggle" id="toolbarCodeToggleContainer" style="display: none;">
+                <button id="toggleCodePasteBtn" class="style-btn" title="粘贴解法代码以进行 Debug / 优化评估">
+                  <i class="fa-solid fa-code"></i> 代码 Debug
+                </button>
+              </div>
+              <div class="toolbar-sources-only">
+                <label class="sources-only-label" for="sourcesOnlyCheckbox">
+                  <input type="checkbox" id="sourcesOnlyCheckbox" />
+                  <span>仅检索文档</span>
+                </label>
+              </div>
+            </div>
+            
+            <!-- Code Paste Container for Algorithm Debugging -->
+            <div id="codePasteContainer" class="code-paste-container" style="display: none;">
+              <div class="code-paste-header">
+                <span><i class="fa-solid fa-code"></i> 粘贴解法代码 (支持 Debug / 优化评估)</span>
+                <button id="clearCodePasteBtn" class="clear-code-btn" title="清除代码"><i class="fa-solid fa-trash-can"></i> 清除</button>
+              </div>
+              <textarea id="codePasteInput" class="code-paste-textarea" placeholder="在此粘贴你的算法解法代码... (系统将自动指出逻辑漏洞，提供复杂度优化评估 and 最优解)"></textarea>
+            </div>
+
+            <div id="chatAttachPreview" class="chat-attach-preview" style="display: none;"></div>
+
+            <div class="input-wrapper">
+              <input type="file" id="chatFileInput" style="display: none;"
+                accept=".md,.txt,.pdf,.docx,.pptx,.html,.png,.jpg,.jpeg,.gif,.webp,.bmp" />
+              <button id="inputAttachBtn" class="input-attach-btn" title="上传文件或图片">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+              <textarea id="questionInput" rows="1" placeholder="向 AI 面试官提问，或进行上下文追问... (Enter 发送, Shift+Enter 换行)"></textarea>
+              <div class="input-right-actions">
+                <button id="voiceInputBtn" class="voice-btn" title="语音输入(未启用)">
+                  <i class="fa-solid fa-microphone"></i>
+                </button>
+                <button id="sendBtn" class="send-btn" title="发送提问">
+                  <i class="fa-solid fa-arrow-up"></i>
+                </button>
+              </div>
+            </div>
+          </footer>
+        </div>
+
+        <!-- Vertical Resize Handle -->
+        <div class="resize-handle" id="workspaceResizer" style="display: none;"></div>
+
+        <!-- Code Editor Panel -->
+        <div class="editor-container" id="editorContainer" style="display: none;">
+          <div class="editor-header">
+            <div class="editor-title">
+              <i class="fa-solid fa-square-terminal"></i>
+              <span>代码工作区</span>
+            </div>
+            <div class="editor-header-actions">
+              <select id="editorLangSelector" class="editor-lang-select">
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="go">Go</option>
+                <option value="cpp">C++</option>
+              </select>
+              <button id="editorSyncBtn" class="editor-btn" title="同步AI最新代码到编辑器">
+                <i class="fa-solid fa-arrows-rotate"></i> 同步
+              </button>
+              <button id="editorDebugBtn" class="editor-btn" title="提交代码让AI分析报错或Debug">
+                <i class="fa-solid fa-bug"></i> 诊断
+              </button>
+              <button id="editorOptimizeBtn" class="editor-btn" title="提交代码进行性能和复杂度分析">
+                <i class="fa-solid fa-gauge-high"></i> 优化
+              </button>
+              <button id="editorRunBtn" class="editor-btn run" title="执行测试用例">
+                <i class="fa-solid fa-play"></i> 运行
+              </button>
+            </div>
+          </div>
+          
+          <div class="editor-body">
+            <div id="monacoEditorInstance"></div>
+          </div>
+          
+          <!-- Console Footer -->
+          <div class="editor-console" id="editorConsole">
+            <div class="console-header" id="consoleHeader">
+              <div class="console-header-left">
+                <i class="fa-solid fa-terminal"></i> <span>控制台</span>
+              </div>
+              <div class="console-header-actions">
+                <button id="clearConsoleBtn" class="clear-console-btn" title="清空输出"><i class="fa-solid fa-trash-can"></i> 清除</button>
+                <button id="toggleConsoleBtn" class="console-toggle-btn" title="收起/展开控制台"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+            </div>
+            <div class="console-body" id="consoleBody">
+              <div class="console-line system">点击“运行”以执行代码测试...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interview Mode Panel (hidden by default) -->
+      <section class="interview-panel" id="interviewPanel" style="display: none;">
+        <!-- Setup Phase -->
+        <div class="interview-setup" id="interviewSetup">
+          <div class="interview-setup-icon">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <h2>模拟面试模式</h2>
+          <p>AI 面试官将根据知识库出题，你回答后获得评分和点评。</p>
+          <div class="interview-config">
+            <div class="field">
+              <label for="interviewCategory">技术方向</label>
+              <select id="interviewCategory">
+                <option value="">随机出题</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="interviewDifficulty">难度</label>
+              <select id="interviewDifficulty">
+                <option value="easy">初级</option>
+                <option value="medium" selected>中级</option>
+                <option value="hard">高级</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="interviewCount">题目数量</label>
+              <select id="interviewCount">
+                <option value="3">3 题</option>
+                <option value="5" selected>5 题</option>
+                <option value="10">10 题</option>
+              </select>
+            </div>
+          </div>
+          <button id="startInterviewBtn" class="btn btn-primary" style="margin-top: 16px; width: 100%;">
+            <i class="fa-solid fa-play"></i> 开始面试
+          </button>
+        </div>
+
+        <!-- Active Interview -->
+        <div class="interview-active" id="interviewActive" style="display: none;">
+          <div class="interview-progress">
+            <span id="interviewProgress">第 1/5 题</span>
+            <span id="interviewScore" class="interview-score-badge">当前得分: —</span>
+          </div>
+          <div class="interview-question-card" id="interviewQuestionCard">
+            <div class="question-header">
+              <span class="question-badge" id="questionBadge">Q1</span>
+              <span class="question-difficulty" id="questionDifficulty">中级</span>
+            </div>
+            <p class="question-text" id="questionText">正在加载题目...</p>
+            <div class="question-hints" id="questionHints"></div>
+          </div>
+          <div class="interview-answer-area">
+            <textarea id="interviewAnswerInput" rows="6" placeholder="在此输入你的回答..."></textarea>
+            <div class="interview-answer-actions">
+              <button id="submitAnswerBtn" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> 提交回答
+              </button>
+              <button id="skipQuestionBtn" class="btn btn-secondary">
+                <i class="fa-solid fa-forward"></i> 跳过
+              </button>
+            </div>
+          </div>
+          <div class="interview-evaluation" id="interviewEvaluation" style="display: none;"></div>
+        </div>
+
+        <!-- Summary -->
+        <div class="interview-summary" id="interviewSummary" style="display: none;"></div>
+      </section>
+    </main>
+
+    <!-- Floating Settings Drawer -->
+    <div id="settingsDrawer" class="drawer-overlay">
+      <div class="drawer">
+        <div class="drawer-header">
+          <h3><i class="fa-solid fa-sliders"></i> 系统设置 & 知识库管理</h3>
+          <button id="closeSettingsBtn" class="close-drawer-btn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        
+        <div class="drawer-content">
+          <div class="settings-group">
+            <h4>API 凭证配置</h4>
+            <div class="field">
+              <label for="apiKey">API Key (X-API-Key)</label>
+              <input id="apiKey" type="password" placeholder="请输入 API Key（若后端开启认证）" />
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h4>高级检索过滤</h4>
+            <div class="field">
+              <label for="categoryFilter">技术分类过滤</label>
+              <select id="categoryFilter">
+                <option value="">全部分类</option>
+                <!-- Filled by JS -->
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h4>知识库数据维护 <i class="fa-regular fa-circle-question info-tooltip-icon" data-tooltip="管理后台知识数据同步。增量更新指只导入新上传或修改的文档；重建会清空所有数据重新导入。"></i></h4>
+            <p class="settings-desc">支持从外部下载最新的高质量面试文档，或者手动刷新本地知识数据：</p>
+            <div class="action-buttons">
+              <button id="crawlBtn" class="btn btn-secondary" data-tooltip="从外部公开源下载最新的高质量技术面试文档">
+                <i class="fa-solid fa-cloud-arrow-down"></i> 自动获取面试真题
+              </button>
+              <button id="ingestBtn" class="btn btn-primary" data-tooltip="快速读取并同步新上传或发生修改的本地文档">
+                <i class="fa-solid fa-database"></i> 增量更新知识库
+              </button>
+              <button id="rebuildBtn" class="btn btn-danger" data-tooltip="🚨 警告：清空全部已有知识，重新读取所有文件进行构建（速度较慢）">
+                <i class="fa-solid fa-rotate"></i> 全量重建知识库
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h4>文档管理与上传</h4>
+            <p class="settings-desc">支持上传 Markdown, PDF, Word, PPT 和 HTML 格式。系统会自动读取内容、剔除重复数据，并快速更新知识库。</p>
+            
+            <div class="upload-zone" id="uploadZone">
+              <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+              <p>拖拽文件到此处，或 <span class="upload-link">点击选择文件</span></p>
+              <input type="file" id="fileInput" multiple accept=".md,.txt,.pdf,.docx,.pptx,.html" style="display: none;" />
+              
+              <div class="upload-config-row">
+                <div class="field compact">
+                  <label for="uploadCategorySelect">指定分类：</label>
+                  <select id="uploadCategorySelect">
+                    <option value="其他">其他</option>
+                    <option value="NEW_CAT">+ 新建分类</option>
+                  </select>
+                </div>
+                <div class="field compact" id="newCategoryField" style="display: none;">
+                  <label for="newCategoryInput">新分类名：</label>
+                  <input type="text" id="newCategoryInput" placeholder="新分类" style="width: 100px;" />
+                </div>
+              </div>
+            </div>
+            
+            <div class="document-list-container">
+              <h5>已入库文档列表 <i class="fa-regular fa-circle-question info-tooltip-icon" data-tooltip="当前已成功解析并参与面试智能问答与出题的本地源文件列表。"></i> <span id="docCountBadge" class="doc-count-badge">0</span></h5>
+              <div class="doc-list-scroller">
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>文件名</th>
+                      <th>分类</th>
+                      <th>大小</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="documentListTableBody">
+                    <tr><td colspan="4" style="text-align:center;color:var(--text-secondary);">正在加载文档列表...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          </div>
+
+          <div class="settings-group">
+            <h4>RAG 检索质量监控 <i class="fa-regular fa-circle-question info-tooltip-icon" data-tooltip="自动化评测 RAG 系统质量（精确率、召回率、生成忠实度、回答相关性）。点击触发后在后台进行评估（每次跑测耗时较长，请耐心等待）。"></i></h4>
+            <p class="settings-desc">通过后台自动化测试集评估当前检索质量与回答忠实度：</p>
+            <div id="evalStatusWrapper" style="margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem;">
+              <span class="text-muted">评测状态:</span>
+              <span id="evalStatusBadge" style="color: var(--text-secondary); font-weight: 500;"><i class="fa-solid fa-circle-dot"></i> 空闲中</span>
+            </div>
+            <button id="runEvalBtn" class="btn btn-secondary" style="width: 100%; margin-bottom: 12px;" data-tooltip="手动运行 RAG 测试用例自动化打分">
+              <i class="fa-solid fa-vial"></i> 运行自动化评测
+            </button>
+            <div id="evalChartContainer" style="display: none; border: 1px solid var(--border-color); background: rgba(15, 23, 42, 0.2); border-radius: 8px; padding: 12px;">
+              <h5 style="margin: 0 0 8px 0; font-size: 0.8rem; color: var(--text-secondary);">RAG 评测指标历史趋势</h5>
+              <div style="position: relative; height: 160px; width: 100%;">
+                <canvas id="evalLineChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h4>系统健康指标</h4>
+            <div id="healthStatus" class="health-status-grid">
+              <div class="health-item">
+                <span class="label">数据库状态 <i class="fa-regular fa-circle-question info-tooltip-icon" data-tooltip="检查面试问答后台核心服务是否处于正常可用状态。"></i>:</span>
+                <span class="val" id="healthKB">正在检测...</span>
+              </div>
+              <div class="health-item">
+                <span class="label">向量引擎连接 <i class="fa-regular fa-circle-question info-tooltip-icon" data-tooltip="检查 Qdrant 高性能相似度检印象引擎连接是否畅通。"></i>:</span>
+                <span class="val" id="healthQdrant">正在检测...</span>
+              </div>
+              <div class="health-item">
+                <span class="label">知识分片总数 <i class="fa-regular fa-circle-question info-tooltip-icon" data-tooltip="本地所有技术文档被拆分成的细粒度知识切片总数量。分片数越多，代表索引越精细。"></i>:</span>
+                <span class="val" id="healthVectors">正在检测...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Progress Dashboard Drawer/Modal -->
+    <div id="progressModal" class="drawer-overlay">
+      <div class="drawer progress-drawer">
+        <div class="drawer-header">
+          <h3><i class="fa-solid fa-chart-simple"></i> 个人学习进度与核心考点大屏</h3>
+          <button id="closeProgressBtn" class="close-drawer-btn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        
+        <div class="drawer-content">
+          <!-- Summary Cards -->
+          <div class="progress-summary-cards">
+            <div class="summary-stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-comments"></i></div>
+              <div class="stat-info">
+                <span class="stat-num" id="statQaCount">0</span>
+                <span class="stat-label">提问次数</span>
+              </div>
+            </div>
+            <div class="summary-stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-user-tie"></i></div>
+              <div class="stat-info">
+                <span class="stat-num" id="statInterviewCount">0</span>
+                <span class="stat-label">面试次数</span>
+              </div>
+            </div>
+            <div class="summary-stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+              <div class="stat-info">
+                <span class="stat-num" id="statAvgScore">—</span>
+                <span class="stat-label">平均得分</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Charts Grid -->
+          <div class="progress-charts-grid">
+            <!-- Left: Category Mastery Radar Chart -->
+            <div class="chart-container-card">
+              <h4><i class="fa-solid fa-compass"></i> 技术方向分布度 (Radar)</h4>
+              <div class="canvas-wrapper">
+                <canvas id="radarChart"></canvas>
+              </div>
+            </div>
+            
+            <!-- Right: Interview Score Trend Line Chart -->
+            <div class="chart-container-card">
+              <h4><i class="fa-solid fa-chart-line"></i> 模拟面试成绩走势 (Line)</h4>
+              <div class="canvas-wrapper">
+                <canvas id="lineChart"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Bottom Section: Weak points tags -->
+          <div class="progress-weak-section">
+            <h4><i class="fa-solid fa-triangle-exclamation"></i> 智能诊断：薄弱技术考点 Top 5</h4>
+            <p class="settings-desc">系统根据您历次模拟面试评估中大模型给出的【改进建议】深度提取生成。</p>
+            <div id="weakPointsCloud" class="weak-tags-cloud">
+              <!-- Weak point tags will be populated via JS -->
+            </div>
+          </div>
+          
+          <!-- Reset Progress Section -->
+          <div class="progress-reset-section" style="margin-top: 24px; text-align: center;">
+            <button id="resetProgressBtn" class="btn btn-danger-outline" style="border: 1px solid var(--danger-color); color: var(--danger-color); background: transparent; padding: 10px 20px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-trash-can"></i> 重置所有学习数据
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating AI Assistant Widget -->
+    <div id="aiAssistant" class="ai-assistant">
+      <button id="aiAssistantToggle" class="ai-assistant-toggle" title="面试小灵">
+        <i class="fa-solid fa-robot"></i>
+        <span class="ai-assistant-pulse"></span>
+      </button>
+      <div id="aiAssistantPanel" class="ai-assistant-panel">
+        <div class="ai-assistant-header">
+          <div class="ai-assistant-title">
+            <i class="fa-solid fa-robot"></i>
+            <span>面试小灵</span>
+          </div>
+          <div class="ai-assistant-header-actions">
+            <button id="aiAssistantClear" class="ai-assistant-header-btn" title="清空对话">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+            <button id="aiAssistantClose" class="ai-assistant-header-btn" title="关闭">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+        <div id="aiAssistantMessages" class="ai-assistant-messages">
+          <div class="ai-assistant-welcome">
+            <div class="ai-assistant-welcome-icon">
+              <i class="fa-solid fa-sparkles"></i>
+            </div>
+            <p>Hi! 我是面试小灵，有任何面试相关的问题都可以问我~</p>
+          </div>
+        </div>
+        <div class="ai-assistant-input-area">
+          <input type="text" id="aiAssistantInput" placeholder="输入问题..." autocomplete="off" />
+          <button id="aiAssistantSend" class="ai-assistant-send-btn" title="发送">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="loading-card">
+        <i class="fa-solid fa-circle-notch fa-spin loading-spinner"></i>
+        <h4 id="loadingText">正在执行任务...</h4>
+        <p>这可能需要数十秒，请勿刷新页面</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Chart.js for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Marked.js for markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Highlight.js for code syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  <!-- RequireJS for Monaco Editor -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+  <script src="/static/app.js?v=2.0.0"></script>
+</body>
+</html>

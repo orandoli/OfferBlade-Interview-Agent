@@ -1,0 +1,5 @@
+- `[x]` 重构 `src/static/index.html`（极简侧边栏、项目列表、用户 profile、圆角悬浮输入药丸框）
+- `[x]` 编写 `src/static/app.js`（动态控制 `.chat-started` 状态、左右分栏显示隐藏逻辑、事件监听器重组）
+- `[x]` 重构 `src/static/style.css`（高保真极简浅色与暗色模式主题设计、圆角药丸框、微动效与中心到页脚过渡效果）
+- `[x]` 运行本地测试 `pytest` 确认功能回归正常
+- `[x]` 本地构建向量数据库索引并启动 Uvicorn 服务 (http://localhost:8000) 准备就绪
